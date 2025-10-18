@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/gradient_background"
+    android:gravity="center_horizontal">
+
+    <!-- Large DoorStep Title with Chill Font Style -->
+    <TextView
+        android:id="@+id/tvDoorStepTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="60dp"
+        android:text="DoorStep"
+        android:textColor="#4CAF50"
+        android:textSize="42sp"
+        android:textStyle="normal"
+        android:fontFamily="cursive"
+        android:letterSpacing="0.05"
+        android:lineSpacingMultiplier="0.8"
+        android:shadowColor="#E8F5E8"
+        android:shadowDx="0"
+        android:shadowDy="2"
+        android:shadowRadius="4"
+        android:layout_gravity="center_horizontal" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:paddingTop="40dp"
+            android:paddingBottom="250dp">
+
+            <!-- Title -->
+            <TextView
+                android:layout_width="241dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="25dp"
+                android:layout_marginBottom="20dp"
+                android:text="Create Account"
+                android:textColor="#5D4037"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <!-- Full Name -->
+            <EditText
+                android:id="@+id/nameInput"
+                android:layout_width="250dp"
+                android:layout_height="wrap_content"
+                android:hint="Full Name"
+                android:background="@drawable/rounded_edittext"
+                android:padding="14dp"
+                android:layout_marginBottom="15dp"
+                android:textStyle="bold"/>
+
+            <!-- Email -->
+            <EditText
+                android:id="@+id/etEmail"
+                android:layout_width="250dp"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="15dp"
+                android:background="@drawable/rounded_edittext"
+                android:hint="E-mail"
+                android:inputType="textEmailAddress"
+                android:padding="14dp"
+                android:textStyle="bold" />
+
+            <!-- Password -->
+            <EditText
+                android:id="@+id/etPassword"
+                android:layout_width="250dp"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="25dp"
+                android:background="@drawable/rounded_edittext"
+                android:hint="Password"
+                android:inputType="textPassword"
+                android:padding="14dp"
+                android:textStyle="bold" />
+
+            <!-- Phone Number -->
+            <EditText
+                android:id="@+id/phoneInput"
+                android:layout_width="250dp"
+                android:layout_height="wrap_content"
+                android:hint="Phone Number"
+                android:background="@drawable/rounded_edittext"
+                android:padding="14dp"
+                android:layout_marginBottom="25dp"
+                android:inputType="phone"
+                android:textStyle="bold"/>
+
+            <!-- Sign Up Button -->
+            <Button
+                android:id="@+id/btnSignup"
+                android:layout_width="247dp"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="15dp"
+                android:background="@drawable/rounded_button"
+                android:padding="14dp"
+                android:text="Sign Up"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold" />
+
+            <!-- Already have account -->
+            <TextView
+                android:id="@+id/textLogin"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Already have an account? Login"
+                android:textColor="#5D4037"
+                android:textSize="16sp"
+                android:layout_gravity="center"
+                android:paddingTop="16dp"
+                android:clickable="true"
+                android:focusable="true"/>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

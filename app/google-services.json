@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "236206396095",
+    "project_id": "doorstep-c15e0",
+    "storage_bucket": "doorstep-c15e0.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:236206396095:android:062e09f4131050c1766c0a",
+        "android_client_info": {
+          "package_name": "com.example.myapplication"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBGfKKEylmr4D5bfSNdO2HsY55NCSQmI_M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

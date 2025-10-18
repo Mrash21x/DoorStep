@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/gradient_background"
+    android:gravity="center_horizontal">
+
+    <!-- Large DoorStep Title with Chill Font Style -->
+    <TextView
+        android:id="@+id/tvDoorStepTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="60dp"
+        android:text="DoorStep"
+        android:textColor="#4CAF50"
+        android:textSize="42sp"
+        android:textStyle="normal"
+        android:fontFamily="cursive"
+        android:letterSpacing="0.05"
+        android:lineSpacingMultiplier="0.8"
+        android:shadowColor="#E8F5E8"
+        android:shadowDx="0"
+        android:shadowDy="2"
+        android:shadowRadius="4"
+        android:layout_gravity="center_horizontal" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:paddingTop="40dp"
+        android:paddingBottom="120dp">
+
+        <!-- Welcome text -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="30dp"
+            android:text="Welcome back"
+            android:textColor="#5D4037"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <!-- Email input -->
+        <EditText
+            android:id="@+id/emailInput"
+            android:layout_width="250dp"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="15dp"
+            android:background="@drawable/rounded_edittext"
+            android:hint="Enter your E-mail"
+            android:inputType="textEmailAddress"
+            android:padding="14dp"
+            android:textStyle="bold" />
+
+        <!-- Password input -->
+        <EditText
+            android:id="@+id/passwordInput"
+            android:layout_width="250dp"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="25dp"
+            android:background="@drawable/rounded_edittext"
+            android:hint="Enter your Password"
+            android:inputType="textPassword"
+            android:padding="14dp"
+            android:textStyle="bold" />
+
+        <!-- Login button -->
+        <Button
+            android:id="@+id/loginButton"
+            android:layout_width="145dp"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="15dp"
+            android:background="@drawable/rounded_button"
+            android:padding="14dp"
+            android:text="Login"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold" />
+
+        <!-- Forgot Password -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:text="Forgot Password?"
+            android:textColor="#5D4037"
+            android:textStyle="bold" />
+
+        <!-- Sign Up link -->
+        <TextView
+            android:id="@+id/signupLink"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Don't have an account? Sign Up"
+            android:textStyle="bold"
+            android:textColor="#5D4037"
+            android:clickable="true"
+            android:focusable="true"
+            android:padding="5dp"/>
+    </LinearLayout>
+</LinearLayout>
