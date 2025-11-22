@@ -17,6 +17,7 @@ class HomeActivity : AppCompatActivity() {
 
     private lateinit var auth: FirebaseAuth
     private lateinit var database: FirebaseDatabase
+    private lateinit var orderDeliveryService: OrderDeliveryService
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -24,8 +25,11 @@ class HomeActivity : AppCompatActivity() {
 
         auth = FirebaseAuth.getInstance()
         database = FirebaseDatabase.getInstance()
+        orderDeliveryService = OrderDeliveryService()
+
         initializeViews()
         setupClickListeners()
+        checkForActiveOrder()
     }
 
     private fun initializeViews() {
@@ -40,7 +44,7 @@ class HomeActivity : AppCompatActivity() {
     }
 
     private fun fetchUserNameFromDatabase(userId: String, welcomeText: TextView) {
-        val userRef = database.getReference("Users").child(userId)
+        val userRef = database.getReference("Buyers").child(userId)
 
         userRef.addListenerForSingleValueEvent(object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {
@@ -48,7 +52,6 @@ class HomeActivity : AppCompatActivity() {
                     val fullName = snapshot.child("fullName").getValue(String::class.java) ?: "User"
                     welcomeText.text = "Welcome, $fullName!"
                 } else {
-                    // Fallback to Firebase Auth data if database entry doesn't exist
                     val currentUser = auth.currentUser
                     val userName = currentUser?.displayName ?: currentUser?.email?.substringBefore("@") ?: "User"
                     welcomeText.text = "Welcome, $userName!"
@@ -59,7 +62,6 @@ class HomeActivity : AppCompatActivity() {
                 val currentUser = auth.currentUser
                 val userName = currentUser?.displayName ?: currentUser?.email?.substringBefore("@") ?: "User"
                 welcomeText.text = "Welcome, $userName!"
-                Toast.makeText(this@HomeActivity, "Failed to load user data", Toast.LENGTH_SHORT).show()
             }
         })
     }
@@ -75,6 +77,46 @@ class HomeActivity : AppCompatActivity() {
             val intent = Intent(this, ProfileActivity::class.java)
             startActivity(intent)
         }
+
+        val ordersButton = findViewById<Button>(R.id.ordersButton)
+        ordersButton.setOnClickListener {
+            val intent = Intent(this, OrdersActivity::class.java)
+            startActivity(intent)
+        }
+
+        val myOrdersButton = findViewById<Button>(R.id.myOrdersButton)
+        myOrdersButton.setOnClickListener {
+            val intent = Intent(this, MyOrdersActivity::class.java)
+            startActivity(intent)
+        }
+    }
+
+    private fun checkForActiveOrder() {
+        val currentUser = auth.currentUser
+        if (currentUser != null) {
+            orderDeliveryService.getCurrentActiveOrder(
+                currentUser.uid,
+                onOrderLoaded = { order ->
+                    updateMyOrdersButton(order != null)
+                },
+                onFailure = { error ->
+                    updateMyOrdersButton(false)
+                }
+            )
+        }
+    }
+
+    private fun updateMyOrdersButton(hasActiveOrder: Boolean) {
+        val myOrdersButton = findViewById<Button>(R.id.myOrdersButton)
+        if (hasActiveOrder) {
+            myOrdersButton.text = "My Active Order (1)"
+            // Use a different color or style for active orders
+            myOrdersButton.setBackgroundColor(getColor(android.R.color.holo_green_light))
+        } else {
+            myOrdersButton.text = "My Orders History"
+            // Reset to default background
+            myOrdersButton.setBackgroundResource(R.drawable.rounded_button)
+        }
     }
 
     private fun performLogout() {
@@ -89,6 +131,12 @@ class HomeActivity : AppCompatActivity() {
         }
         startActivity(intent)
         finish()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Refresh data when returning to home
+        checkForActiveOrder()
     }
 
     override fun onBackPressed() {

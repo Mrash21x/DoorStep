@@ -8,7 +8,6 @@ import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import com.example.myapplication.model.User
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.FirebaseDatabase
 
@@ -33,12 +32,6 @@ class SignUpActivity : AppCompatActivity() {
         val phoneField = findViewById<EditText>(R.id.phoneInput)
         val btnSignup = findViewById<Button>(R.id.btnSignup)
         val loginText = findViewById<TextView>(R.id.textLogin)
-
-        // ---- Gradient for "DoorStep" in slogan ----
-        val fullText = "Good food. At your door. DoorStep, at your service"
-        val targetWord = "DoorStep"
-        val start = fullText.indexOf(targetWord)
-        val end = start + targetWord.length
 
         // ---- Go to Login ----
         loginText.setOnClickListener {
@@ -70,19 +63,20 @@ class SignUpActivity : AppCompatActivity() {
                         // User created successfully, now save to Realtime Database
                         val userId = auth.currentUser?.uid ?: ""
 
-                        // Create User object with UID (without password for security)
-                        val user = User(
-                            uid = userId,
-                            fullName = fullName,
-                            email = email,
-                            phone = phone
-                        )
+                        // Create user data map (without using User class)
+                        val userData = HashMap<String, Any>()
+                        userData["uid"] = userId
+                        userData["fullName"] = fullName
+                        userData["email"] = email
+                        userData["phoneNumber"] = phone
+                        userData["points"] = 0 // Initialize points to 0
+                        userData["photoUrl"] = "" // Initialize with empty photo URL
 
-                        // Save user data under the UID from Firebase Auth
-                        val usersRef = database.getReference("Users").child(userId)
-                        usersRef.setValue(user)
+                        // Save user data under the UID from Firebase Auth in Buyers node
+                        val buyersRef = database.getReference("Buyers").child(userId)
+                        buyersRef.setValue(userData)
                             .addOnSuccessListener {
-                                Toast.makeText(this, "Sign up successful!", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(this, "Registration successful!", Toast.LENGTH_SHORT).show()
                                 startActivity(Intent(this, MainActivity::class.java))
                                 finish()
                             }

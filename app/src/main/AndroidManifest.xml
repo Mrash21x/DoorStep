@@ -13,7 +13,7 @@
         android:theme="@style/Theme.MyApplication"
         tools:targetApi="31">
 
-        <!-- Main Login Page - This should be the LAUNCHER activity -->
+        <!-- Main Login Page -->
         <activity
             android:name=".MainActivity"
             android:exported="true">
@@ -28,7 +28,7 @@
             android:name=".SignUpActivity"
             android:exported="false" />
 
-        <!-- Home Page (after login) -->
+        <!-- Home Page -->
         <activity
             android:name=".HomeActivity"
             android:exported="false" />
@@ -38,9 +38,24 @@
             android:name=".ProfileActivity"
             android:exported="false" />
 
-        <!-- Edit Profile Page - ADD THIS -->
+        <!-- Edit Profile Page -->
         <activity
             android:name=".EditProfileActivity"
+            android:exported="false" />
+
+        <!-- Orders Page -->
+        <activity
+            android:name=".OrdersActivity"
+            android:exported="false" />
+
+        <!-- Order Details Page -->
+        <activity
+            android:name=".OrderDetailsActivity"
+            android:exported="false" />
+
+        <!-- My Orders Page - ADD THIS -->
+        <activity
+            android:name=".MyOrdersActivity"
             android:exported="false" />
 
     </application>

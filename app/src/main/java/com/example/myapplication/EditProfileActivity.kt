@@ -7,7 +7,6 @@ import android.widget.ImageButton
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import com.example.myapplication.model.User
 import com.google.firebase.auth.EmailAuthProvider
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.FirebaseDatabase
@@ -62,13 +61,13 @@ class EditProfileActivity : AppCompatActivity() {
     private fun loadUserData() {
         val currentUser = auth.currentUser
         if (currentUser != null) {
-            val userRef = database.getReference("Users").child(currentUser.uid)
+            val userRef = database.getReference("Buyers").child(currentUser.uid)
 
             userRef.get().addOnSuccessListener { snapshot ->
                 if (snapshot.exists()) {
                     val fullName = snapshot.child("fullName").getValue(String::class.java) ?: ""
                     val email = snapshot.child("email").getValue(String::class.java) ?: ""
-                    val phone = snapshot.child("phone").getValue(String::class.java) ?: ""
+                    val phone = snapshot.child("phoneNumber").getValue(String::class.java) ?: ""
 
                     etFullName.setText(fullName)
                     tvEmail.text = email
@@ -166,17 +165,15 @@ class EditProfileActivity : AppCompatActivity() {
         // Get current email from Firebase Auth (cannot be changed)
         val email = currentUser.email ?: ""
 
-        // Update in Firebase Database
-        val userRef = database.getReference("Users").child(currentUser.uid)
+        // Update in Firebase Database - using Buyers node
+        val userRef = database.getReference("Buyers").child(currentUser.uid)
 
-        val updatedUser = User(
-            uid = currentUser.uid,
-            fullName = fullName,
-            email = email,
-            phone = phone
-        )
+        val userUpdates = HashMap<String, Any>()
+        userUpdates["fullName"] = fullName
+        userUpdates["email"] = email
+        userUpdates["phoneNumber"] = phone
 
-        userRef.setValue(updatedUser)
+        userRef.updateChildren(userUpdates)
             .addOnSuccessListener {
                 val message = if (passwordUpdated) {
                     "Profile and password updated successfully!"

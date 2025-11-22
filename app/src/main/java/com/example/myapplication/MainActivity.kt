@@ -25,7 +25,6 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
 
-        // Initialize Firebase Auth and Database (consistent with SignUpActivity)
         auth = FirebaseAuth.getInstance()
         database = FirebaseDatabase.getInstance()
 
